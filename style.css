@@ -1,0 +1,3864 @@
+
+/* =========================================
+   JUST BETWEEN US
+   VERSION 5.0
+   PREMIUM BURGUNDY EDITION
+   WITH FINAL COMPLETION SCREEN
+========================================= */
+
+
+/* =========================================
+   ROOT VARIABLES
+========================================= */
+
+:root {
+
+    --burgundy: #60172e;
+    --burgundy-light: #842c48;
+    --burgundy-dark: #400d20;
+    --burgundy-deep: #290812;
+
+    --gold: #c6a477;
+    --gold-light: #e4c9a6;
+    --gold-dark: #98704e;
+
+    --ivory: #fffaf1;
+    --champagne: #f2e7df;
+    --cream: #faf3e9;
+
+    --text-dark: #38272d;
+    --text-muted: #79676b;
+
+    --font-heading:
+        "Cormorant Garamond",
+        Georgia,
+        serif;
+
+    --font-body:
+        "Manrope",
+        Arial,
+        sans-serif;
+
+    --transition:
+        350ms cubic-bezier(.22, 1, .36, 1);
+
+}
+
+
+/* =========================================
+   GLOBAL RESET
+========================================= */
+
+* {
+
+    box-sizing: border-box;
+
+    margin: 0;
+
+    padding: 0;
+
+}
+
+html {
+
+    min-height: 100%;
+
+    scroll-behavior: smooth;
+
+    -webkit-text-size-adjust: 100%;
+
+}
+
+body {
+
+    min-height: 100vh;
+
+    min-height: 100dvh;
+
+    font-family: var(--font-body);
+
+    color: var(--ivory);
+
+    background: var(--burgundy-dark);
+
+    overflow-x: hidden;
+
+    isolation: isolate;
+
+    -webkit-font-smoothing: antialiased;
+
+    -moz-osx-font-smoothing: grayscale;
+
+}
+
+button {
+
+    font-family: inherit;
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+button:focus-visible {
+
+    outline: 2px solid var(--gold);
+
+    outline-offset: 5px;
+
+}
+
+button:disabled {
+
+    cursor: not-allowed;
+
+}
+
+[hidden] {
+
+    display: none !important;
+
+}
+
+::selection {
+
+    background: var(--burgundy);
+
+    color: var(--ivory);
+
+}
+
+
+/* =========================================
+   PREMIUM BURGUNDY BACKGROUND
+========================================= */
+
+.ambient-background {
+
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+    background:
+
+        radial-gradient(
+            ellipse at 10% 10%,
+            #96364f 0%,
+            transparent 45%
+        ),
+
+        radial-gradient(
+            ellipse at 90% 85%,
+            #842640 0%,
+            transparent 45%
+        ),
+
+        linear-gradient(
+            145deg,
+            #701d38 0%,
+            #60172e 35%,
+            #400d20 75%,
+            #290812 100%
+        );
+
+}
+
+.glow {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    filter: blur(100px);
+
+    opacity: 0.25;
+
+    animation:
+
+        ambientGlow 14s
+        ease-in-out infinite alternate;
+
+}
+
+.glow-one {
+
+    width: 420px;
+
+    height: 420px;
+
+    top: -140px;
+
+    left: -120px;
+
+    background: #be6579;
+
+}
+
+.glow-two {
+
+    width: 380px;
+
+    height: 380px;
+
+    right: -150px;
+
+    bottom: -100px;
+
+    background: #c6a477;
+
+    opacity: 0.12;
+
+    animation-delay: -5s;
+
+}
+
+.background-texture {
+
+    position: absolute;
+
+    inset: 0;
+
+    opacity: 0.045;
+
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.8' filter='url(%23n)'/%3E%3C/svg%3E");
+
+}
+
+@keyframes ambientGlow {
+
+    from {
+
+        transform:
+            translate(0, 0)
+            scale(1);
+
+    }
+
+    to {
+
+        transform:
+            translate(30px, 40px)
+            scale(1.15);
+
+    }
+
+}
+
+
+/* =========================================
+   APPLICATION CONTAINER
+========================================= */
+
+.app-container {
+
+    width: min(
+        calc(100% - 40px),
+        580px
+    );
+
+    min-height: 100vh;
+
+    min-height: 100dvh;
+
+    margin: 0 auto;
+
+    padding: 35px 0 25px;
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.app-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 14px;
+
+    margin-bottom: 24px;
+
+}
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+.brand-symbol {
+
+    width: 42px;
+
+    height: 42px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: 1px solid rgba(
+        228, 201, 166, 0.65
+    );
+
+    border-radius: 50%;
+
+    background: rgba(
+        255, 255, 255, 0.025
+    );
+
+    color: var(--gold-light);
+
+    font-family: var(--font-heading);
+
+    font-size: 30px;
+
+    font-style: italic;
+
+    box-shadow: 0 0 18px rgba(
+        198, 164, 119, 0.08
+    );
+
+}
+
+.brand-name {
+
+    color: var(--gold-light);
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    letter-spacing: 2.5px;
+
+}
+
+.page-counter {
+
+    color: var(--gold-light);
+
+    font-size: 11px;
+
+    font-weight: 500;
+
+    letter-spacing: 2px;
+
+    white-space: nowrap;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+
+/* =========================================
+   PROGRESS BAR
+========================================= */
+
+.progress-track {
+
+    width: 100%;
+
+    height: 2px;
+
+    border-radius: 10px;
+
+    background: rgba(
+        255, 255, 255, 0.15
+    );
+
+    overflow: hidden;
+
+    margin-bottom: 25px;
+
+}
+
+.progress-fill {
+
+    width: 12.5%;
+
+    height: 100%;
+
+    border-radius: 10px;
+
+    background: linear-gradient(
+        90deg,
+        #b18b60,
+        #e4c9a6
+    );
+
+    box-shadow: 0 0 12px rgba(
+        228, 201, 166, 0.5
+    );
+
+    transition: width 600ms ease;
+
+}
+
+
+/* =========================================
+   LETTER CONTAINER
+========================================= */
+
+.letter-container {
+
+    width: 100%;
+
+    flex: 1;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+}
+
+.page {
+
+    display: none;
+
+    width: 100%;
+
+}
+
+.page.active {
+
+    display: block;
+
+    animation:
+
+        revealPage 650ms
+        cubic-bezier(.22, 1, .36, 1)
+        both;
+
+}
+
+@keyframes revealPage {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(18px)
+            scale(0.985);
+
+        filter: blur(4px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+        filter: blur(0);
+
+    }
+
+}
+
+
+/* =========================================
+   PREMIUM LETTER CARD
+========================================= */
+
+.letter-card {
+
+    position: relative;
+
+    isolation: isolate;
+
+    width: 100%;
+
+    padding: 48px 42px 40px;
+
+    background:
+
+        radial-gradient(
+            ellipse at top right,
+            #ffffff 0%,
+            transparent 50%
+        ),
+
+        linear-gradient(
+            150deg,
+            #fffaf1,
+            #f6eadc
+        );
+
+    border: 1px solid rgba(
+        228, 201, 166, 0.9
+    );
+
+    border-radius: 16px;
+
+    color: var(--text-dark);
+
+    text-align: center;
+
+    overflow-wrap: break-word;
+
+    box-shadow:
+
+        0 35px 80px rgba(
+            0, 0, 0, 0.35
+        ),
+
+        0 8px 24px rgba(
+            0, 0, 0, 0.18
+        ),
+
+        inset 0 1px 0 rgba(
+            255, 255, 255, 0.9
+        );
+
+}
+
+.letter-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 10px;
+
+    border: 1px solid rgba(
+        152, 112, 78, 0.25
+    );
+
+    border-radius: 10px;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+}
+
+.letter-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 10px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 55px;
+
+    height: 1px;
+
+    background: var(--gold);
+
+    pointer-events: none;
+
+}
+
+
+/* =========================================
+   CHAPTER LABEL AND ORNAMENT
+========================================= */
+
+.chapter-label {
+
+    display: block;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 2.5px;
+
+    line-height: 1.8;
+
+    color: var(--gold-dark);
+
+    text-transform: uppercase;
+
+    margin-bottom: 18px;
+
+}
+
+.ornament {
+
+    font-family: var(--font-heading);
+
+    font-size: 29px;
+
+    line-height: 1;
+
+    color: var(--gold-dark);
+
+    margin-bottom: 18px;
+
+}
+
+
+/* =========================================
+   PREMIUM TYPOGRAPHY
+========================================= */
+
+.letter-card h1 {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(
+        48px,
+        9vw,
+        72px
+    );
+
+    font-weight: 500;
+
+    line-height: 0.96;
+
+    letter-spacing: -2px;
+
+    color: var(--burgundy);
+
+    margin-bottom: 25px;
+
+}
+
+.letter-card h1 em {
+
+    display: block;
+
+    font-weight: 400;
+
+    font-style: italic;
+
+}
+
+.letter-card h1:focus {
+
+    outline: none;
+
+}
+
+.small-divider {
+
+    width: 44px;
+
+    height: 1px;
+
+    margin: 0 auto 28px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold-dark),
+        transparent
+    );
+
+}
+
+.main-message {
+
+    font-size: 16px;
+
+    line-height: 1.95;
+
+    font-weight: 500;
+
+    color: var(--text-dark);
+
+    margin-bottom: 18px;
+
+    text-wrap: pretty;
+
+}
+
+.secondary-message {
+
+    font-size: 14px;
+
+    line-height: 1.9;
+
+    color: var(--text-muted);
+
+    margin-bottom: 20px;
+
+    text-wrap: pretty;
+
+}
+
+.personal-note {
+
+    font-family: var(--font-heading);
+
+    font-style: italic;
+
+    font-size: 23px;
+
+    font-weight: 500;
+
+    line-height: 1.4;
+
+    color: var(--burgundy);
+
+    margin: 24px 0;
+
+    text-wrap: pretty;
+
+}
+
+.card-caption {
+
+    display: block;
+
+    color: var(--text-muted);
+
+    font-size: 10px;
+
+    line-height: 1.7;
+
+    letter-spacing: 0.4px;
+
+    margin-top: 17px;
+
+}
+
+
+/* =========================================
+   PRIMARY BUTTONS
+========================================= */
+
+.primary-button {
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 57px;
+
+    padding: 16px 42px 16px 22px;
+
+    margin-top: 12px;
+
+    border: 1px solid rgba(
+        198, 164, 119, 0.35
+    );
+
+    border-radius: 8px;
+
+    background: linear-gradient(
+        135deg,
+        #78243e,
+        #60172e,
+        #490f23
+    );
+
+    color: var(--ivory);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+
+    box-shadow: 0 6px 18px rgba(
+        96, 23, 46, 0.22
+    );
+
+    overflow: hidden;
+
+    transition:
+
+        transform var(--transition),
+
+        box-shadow var(--transition),
+
+        background var(--transition);
+
+}
+
+.primary-button span {
+
+    position: absolute;
+
+    top: 50%;
+
+    right: 20px;
+
+    font-size: 18px;
+
+    font-weight: 400;
+
+    transform: translateY(-50%);
+
+    transition: transform var(--transition);
+
+}
+
+.primary-button::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: -100%;
+
+    width: 70%;
+
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.12),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+
+    transition: left 700ms ease;
+
+}
+
+@media (hover: hover) {
+
+    .primary-button:hover:not(:disabled) {
+
+        transform: translateY(-2px);
+
+        box-shadow: 0 10px 25px rgba(
+            96, 23, 46, 0.3
+        );
+
+    }
+
+    .primary-button:hover:not(:disabled)::before {
+
+        left: 140%;
+
+    }
+
+    .primary-button:hover:not(:disabled) span {
+
+        transform: translate(4px, -50%);
+
+    }
+
+}
+
+.primary-button:active:not(:disabled) {
+
+    transform: scale(0.98);
+
+}
+
+.primary-button:disabled {
+
+    opacity: 0.5;
+
+    cursor: not-allowed;
+
+    box-shadow: none;
+
+    transform: none;
+
+}
+
+.primary-button:disabled::before {
+
+    display: none;
+
+}
+
+
+/* =========================================
+   SHINING ARROW NAVIGATION
+========================================= */
+
+.arrow-navigation {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 100%;
+
+    margin-top: 30px;
+
+    margin-bottom: 10px;
+
+    padding: 12px 0;
+
+}
+
+
+/* =========================================
+   CIRCULAR ARROW BUTTON
+========================================= */
+
+.shine-arrow {
+
+    position: relative;
+
+    isolation: isolate;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 68px;
+
+    height: 68px;
+
+    min-width: 68px;
+
+    min-height: 68px;
+
+    padding: 0;
+
+    border: 1px solid #d5b68c;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        #842c48 0%,
+        #60172e 50%,
+        #400d20 100%
+    );
+
+    color: #fff1d7;
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+
+    box-shadow:
+
+        0 6px 20px rgba(
+            96, 23, 46, 0.24
+        ),
+
+        0 0 14px rgba(
+            198, 164, 119, 0.35
+        ),
+
+        inset 0 1px 0 rgba(
+            255, 255, 255, 0.12
+        );
+
+    animation:
+
+        arrowPulse 2.8s
+        ease-in-out infinite;
+
+    transition:
+
+        transform var(--transition),
+
+        border-color var(--transition);
+
+}
+
+.shine-arrow::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 5px;
+
+    border: 1px solid rgba(
+        228, 201, 166, 0.2
+    );
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+}
+
+
+/* =========================================
+   ARROW ICON
+========================================= */
+
+.arrow-icon {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 30px;
+
+    height: 30px;
+
+    flex-shrink: 0;
+
+    filter: drop-shadow(
+        0 0 4px rgba(
+            255, 241, 215, 0.45
+        )
+    );
+
+    animation:
+
+        arrowMovement 2.8s
+        ease-in-out infinite;
+
+    pointer-events: none;
+
+}
+
+
+/* =========================================
+   ANIMATED LIGHT REFLECTION
+========================================= */
+
+.arrow-shine {
+
+    position: absolute;
+
+    z-index: 1;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    background: linear-gradient(
+        110deg,
+        transparent 25%,
+        rgba(255, 241, 215, 0.08) 38%,
+        rgba(255, 241, 215, 0.4) 50%,
+        rgba(255, 241, 215, 0.08) 62%,
+        transparent 75%
+    );
+
+    transform: translateX(-140%);
+
+    animation:
+
+        arrowShine 3.4s
+        ease-in-out infinite;
+
+    pointer-events: none;
+
+}
+
+
+/* =========================================
+   GOLDEN PULSE ANIMATION
+========================================= */
+
+@keyframes arrowPulse {
+
+    0%,
+    100% {
+
+        box-shadow:
+
+            0 6px 20px rgba(
+                96, 23, 46, 0.24
+            ),
+
+            0 0 10px rgba(
+                198, 164, 119, 0.3
+            ),
+
+            0 0 0 0 rgba(
+                198, 164, 119, 0.08
+            );
+
+    }
+
+    50% {
+
+        box-shadow:
+
+            0 8px 24px rgba(
+                96, 23, 46, 0.28
+            ),
+
+            0 0 26px rgba(
+                198, 164, 119, 0.75
+            ),
+
+            0 0 0 7px rgba(
+                198, 164, 119, 0.12
+            );
+
+    }
+
+}
+
+
+/* =========================================
+   SHINE ANIMATION
+========================================= */
+
+@keyframes arrowShine {
+
+    0%,
+    15% {
+
+        transform: translateX(-140%);
+
+    }
+
+    65%,
+    100% {
+
+        transform: translateX(140%);
+
+    }
+
+}
+
+
+/* =========================================
+   SUBTLE ARROW MOVEMENT
+========================================= */
+
+@keyframes arrowMovement {
+
+    0%,
+    100% {
+
+        transform: translateX(0);
+
+    }
+
+    50% {
+
+        transform: translateX(4px);
+
+    }
+
+}
+
+
+/* =========================================
+   ARROW INTERACTIONS
+========================================= */
+
+@media (hover: hover) {
+
+    .shine-arrow:hover:not(:disabled) {
+
+        transform: scale(1.08);
+
+        border-color: #fff1d7;
+
+    }
+
+    .shine-arrow:hover .arrow-icon {
+
+        filter: drop-shadow(
+            0 0 7px rgba(
+                255, 241, 215, 0.8
+            )
+        );
+
+    }
+
+}
+
+.shine-arrow:active:not(:disabled) {
+
+    transform: scale(0.93);
+
+}
+
+.shine-arrow:disabled {
+
+    opacity: 0.5;
+
+    animation: none;
+
+    cursor: not-allowed;
+
+}
+
+.shine-arrow:disabled .arrow-shine,
+
+.shine-arrow:disabled .arrow-icon {
+
+    animation: none;
+
+}
+
+.shine-arrow[aria-busy="true"] {
+
+    opacity: 0.85;
+
+    cursor: progress;
+
+}
+
+
+/* =========================================
+   QUESTION OPTIONS
+========================================= */
+
+.options-container {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin: 24px 0;
+
+}
+
+.option-button {
+
+    width: 100%;
+
+    min-height: 50px;
+
+    padding: 13px 18px;
+
+    border: 1px solid rgba(
+        152, 112, 78, 0.35
+    );
+
+    border-radius: 8px;
+
+    background: rgba(
+        255, 255, 255, 0.4
+    );
+
+    color: var(--burgundy);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    line-height: 1.6;
+
+    cursor: pointer;
+
+    transition:
+
+        border-color var(--transition),
+
+        background var(--transition),
+
+        transform var(--transition),
+
+        box-shadow var(--transition),
+
+        color var(--transition);
+
+}
+
+@media (hover: hover) {
+
+    .option-button:hover:not(:disabled) {
+
+        border-color: var(--burgundy);
+
+        background: rgba(
+            96, 23, 46, 0.05
+        );
+
+        transform: translateY(-2px);
+
+    }
+
+}
+
+.option-button:active:not(:disabled) {
+
+    transform: scale(0.98);
+
+}
+
+.option-button.selected,
+
+.option-button[aria-pressed="true"],
+
+.option-button.selected:hover,
+
+.option-button[aria-pressed="true"]:hover {
+
+    border-color: var(--burgundy);
+
+    background: var(--burgundy);
+
+    color: var(--ivory);
+
+    box-shadow: 0 5px 15px rgba(
+        96, 23, 46, 0.18
+    );
+
+}
+
+.option-button:disabled {
+
+    cursor: default;
+
+}
+
+.option-button:disabled:hover {
+
+    transform: none;
+
+}
+
+
+/* =========================================
+   PERSONALIZED RESPONSE BOX
+========================================= */
+
+.response-box {
+
+    padding: 20px 16px;
+
+    margin: 16px 0 22px;
+
+    border: 1px solid rgba(
+        152, 112, 78, 0.25
+    );
+
+    border-radius: 8px;
+
+    background: rgba(
+        96, 23, 46, 0.045
+    );
+
+    color: var(--burgundy);
+
+    font-family: var(--font-heading);
+
+    font-size: 24px;
+
+    font-style: italic;
+
+    font-weight: 500;
+
+    line-height: 1.45;
+
+    animation:
+
+        revealResponse 450ms
+        ease both;
+
+}
+
+@keyframes revealResponse {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(7px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* =========================================
+   THINGS I MISS
+========================================= */
+
+.memory-list {
+
+    margin: 10px 0 24px;
+
+    text-align: left;
+
+}
+
+.memory-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 17px;
+
+    padding: 17px 0;
+
+    border-bottom: 1px solid rgba(
+        152, 112, 78, 0.2
+    );
+
+    color: var(--text-dark);
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+}
+
+.memory-item:last-child {
+
+    border-bottom: none;
+
+}
+
+.memory-number {
+
+    flex-shrink: 0;
+
+    width: 35px;
+
+    color: var(--gold-dark);
+
+    font-family: var(--font-heading);
+
+    font-size: 26px;
+
+    font-style: italic;
+
+}
+
+
+/* =========================================
+   PROMISE SECTION
+========================================= */
+
+.promise-box {
+
+    padding: 10px 20px;
+
+    margin: 24px 0;
+
+    border-top: 1px solid rgba(
+        152, 112, 78, 0.3
+    );
+
+    border-bottom: 1px solid rgba(
+        152, 112, 78, 0.3
+    );
+
+}
+
+.promise-box p {
+
+    padding: 13px 0;
+
+    color: var(--burgundy);
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    font-weight: 500;
+
+}
+
+.promise-box p + p {
+
+    border-top: 1px solid rgba(
+        152, 112, 78, 0.12
+    );
+
+}
+
+
+/* =========================================
+   PERSONAL MESSAGE CARD
+========================================= */
+
+.message-card {
+
+    background:
+
+        radial-gradient(
+            ellipse at top right,
+            #ffffff 0%,
+            transparent 55%
+        ),
+
+        linear-gradient(
+            150deg,
+            #fffaf1,
+            #f4e5d8
+        );
+
+}
+
+.message-card h1 {
+
+    font-size: clamp(
+        46px,
+        9vw,
+        66px
+    );
+
+}
+
+.message-card h1 em {
+
+    font-size: 0.85em;
+
+    margin-top: 8px;
+
+}
+
+
+/* =========================================
+   PERSONAL MESSAGE WRITING AREA
+========================================= */
+
+.message-writing-area {
+
+    width: 100%;
+
+    margin: 28px 0 20px;
+
+    text-align: left;
+
+}
+
+.message-label {
+
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: var(--burgundy);
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    letter-spacing: 0.4px;
+
+}
+
+.personal-message-input {
+
+    display: block;
+
+    width: 100%;
+
+    min-width: 0;
+
+    max-width: 100%;
+
+    min-height: 220px;
+
+    padding: 19px;
+
+    border: 1px solid rgba(
+        152, 112, 78, 0.4
+    );
+
+    border-radius: 10px;
+
+    background: rgba(
+        255, 255, 255, 0.65
+    );
+
+    color: var(--text-dark);
+
+    font-family: var(--font-body);
+
+    font-size: 16px;
+
+    font-weight: 400;
+
+    line-height: 1.9;
+
+    resize: vertical;
+
+    outline: none;
+
+    box-shadow: inset 0 2px 8px rgba(
+        96, 23, 46, 0.025
+    );
+
+    transition:
+
+        border-color 300ms ease,
+
+        background 300ms ease,
+
+        box-shadow 300ms ease;
+
+}
+
+.personal-message-input::placeholder {
+
+    color: #927d7f;
+
+    font-weight: 400;
+
+    font-style: italic;
+
+}
+
+.personal-message-input:focus {
+
+    border-color: var(--burgundy);
+
+    background: #fffdf8;
+
+    box-shadow:
+
+        0 0 0 4px rgba(
+            96, 23, 46, 0.06
+        ),
+
+        0 6px 20px rgba(
+            96, 23, 46, 0.06
+        );
+
+}
+
+.personal-message-input:disabled {
+
+    opacity: 0.75;
+
+}
+
+.personal-message-input::-webkit-scrollbar {
+
+    width: 6px;
+
+}
+
+.personal-message-input::-webkit-scrollbar-track {
+
+    background: transparent;
+
+}
+
+.personal-message-input::-webkit-scrollbar-thumb {
+
+    background: rgba(
+        96, 23, 46, 0.3
+    );
+
+    border-radius: 10px;
+
+}
+
+
+/* =========================================
+   MESSAGE CHARACTER COUNTER
+========================================= */
+
+.message-meta {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 12px;
+
+    color: var(--gold-dark);
+
+    font-size: 10px;
+
+    line-height: 1.7;
+
+}
+
+#characterCount {
+
+    font-variant-numeric: tabular-nums;
+
+    white-space: nowrap;
+
+}
+
+#characterCount.limit-warning {
+
+    color: #a34242;
+
+}
+
+
+/* =========================================
+   FINAL PAGE
+========================================= */
+
+.final-card {
+
+    background:
+
+        radial-gradient(
+            ellipse at top,
+            #ffffff,
+            transparent 55%
+        ),
+
+        linear-gradient(
+            160deg,
+            #fffaf1,
+            #f0dfd4
+        );
+
+}
+
+
+/* =========================================
+   PERSONAL SIGNATURE
+========================================= */
+
+.signature {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 6px;
+
+    margin: 30px 0 18px;
+
+}
+
+.signature span {
+
+    color: var(--text-muted);
+
+    font-size: 11px;
+
+    letter-spacing: 1.3px;
+
+}
+
+.signature em {
+
+    font-family: var(--font-heading);
+
+    font-size: 44px;
+
+    font-weight: 400;
+
+    color: var(--burgundy);
+
+}
+
+
+/* =========================================
+   FINAL SUBMISSION AREA
+========================================= */
+
+.submission-area {
+
+    width: 100%;
+
+    padding-top: 20px;
+
+    margin-top: 24px;
+
+    border-top: 1px solid rgba(
+        152, 112, 78, 0.2
+    );
+
+}
+
+.privacy-note {
+
+    max-width: 380px;
+
+    margin: 12px auto 18px;
+
+    color: var(--text-muted);
+
+    font-size: 12px;
+
+    font-weight: 400;
+
+    line-height: 1.8;
+
+    text-align: center;
+
+}
+
+.submission-area .arrow-navigation {
+
+    margin-top: 12px;
+
+    margin-bottom: 4px;
+
+}
+
+#submitAllButton {
+
+    letter-spacing: 1px;
+
+    font-size: 14px;
+
+}
+
+
+/* =========================================
+   SUBMISSION STATUS
+========================================= */
+
+.submission-status {
+
+    width: 100%;
+
+    margin-top: 12px;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    line-height: 1.7;
+
+    text-align: center;
+
+    overflow-wrap: anywhere;
+
+}
+
+.submission-status:empty {
+
+    display: none;
+
+}
+
+.submission-status.loading {
+
+    padding: 13px;
+
+    background: rgba(
+        198, 164, 119, 0.12
+    );
+
+    color: var(--gold-dark);
+
+}
+
+.submission-status.success {
+
+    padding: 13px;
+
+    background: rgba(
+        68, 112, 83, 0.09
+    );
+
+    border: 1px solid rgba(
+        68, 112, 83, 0.2
+    );
+
+    color: #41694d;
+
+}
+
+.submission-status.error {
+
+    padding: 13px;
+
+    background: rgba(
+        163, 66, 66, 0.07
+    );
+
+    border: 1px solid rgba(
+        163, 66, 66, 0.16
+    );
+
+    color: #963e3e;
+
+}
+
+
+/* =========================================
+   SUBMISSION LOADING ANIMATION
+========================================= */
+
+.primary-button.loading {
+
+    position: relative;
+
+    pointer-events: none;
+
+    opacity: 0.8;
+
+    padding-right: 48px;
+
+}
+
+.primary-button.loading span {
+
+    visibility: hidden;
+
+}
+
+.primary-button.loading::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: 19px;
+
+    top: calc(50% - 8px);
+
+    width: 16px;
+
+    height: 16px;
+
+    border: 2px solid rgba(
+        255, 255, 255, 0.3
+    );
+
+    border-top-color: var(--ivory);
+
+    border-radius: 50%;
+
+    animation:
+
+        submissionSpinner 800ms
+        linear infinite;
+
+}
+
+@keyframes submissionSpinner {
+
+    from {
+
+        transform: rotate(0deg);
+
+    }
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+
+/* =========================================
+   FALLBACK THANK YOU MESSAGE
+========================================= */
+
+#finalThankYou {
+
+    margin-top: 24px;
+
+    padding: 28px 20px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(96, 23, 46, 0.025),
+        rgba(198, 164, 119, 0.12)
+    );
+
+    border-color: rgba(
+        152, 112, 78, 0.3
+    );
+
+    font-size: 25px;
+
+    line-height: 1.5;
+
+}
+
+
+/* =========================================
+   SECONDARY BUTTONS
+========================================= */
+
+.secondary-button {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 100%;
+
+    min-height: 46px;
+
+    padding: 12px 16px;
+
+    margin-top: 14px;
+
+    border: 1px solid transparent;
+
+    border-radius: 8px;
+
+    background: transparent;
+
+    color: var(--gold-dark);
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    line-height: 1.6;
+
+    cursor: pointer;
+
+    transition:
+
+        color var(--transition),
+
+        background var(--transition);
+
+}
+
+.secondary-button:hover:not(:disabled) {
+
+    color: var(--burgundy);
+
+    background: rgba(
+        96, 23, 46, 0.035
+    );
+
+}
+
+.secondary-button:disabled {
+
+    opacity: 0.4;
+
+    cursor: not-allowed;
+
+}
+
+
+/* =========================================
+   OPTIONAL FINISH WITHOUT SHARING
+========================================= */
+
+#finishWithoutSharing {
+
+    width: fit-content;
+
+    min-height: 44px;
+
+    margin: 6px auto 0;
+
+    padding: 10px 15px;
+
+    font-size: 11px;
+
+    font-weight: 500;
+
+    color: var(--text-muted);
+
+    text-decoration: underline;
+
+    text-underline-offset: 4px;
+
+}
+
+
+/* =========================================
+   NEW VERSION 5.0
+   PREMIUM COMPLETION SCREEN
+========================================= */
+
+.completion-screen {
+
+    width: 100%;
+
+}
+
+.completion-screen:not([hidden]) {
+
+    display: block;
+
+    animation:
+
+        completionReveal 1100ms
+        cubic-bezier(.22, 1, .36, 1)
+        both;
+
+}
+
+@keyframes completionReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(18px)
+            scale(0.97);
+
+        filter: blur(5px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+        filter: blur(0);
+
+    }
+
+}
+
+
+/* =========================================
+   COMPLETION MODE
+========================================= */
+
+.app-container.is-completed {
+
+    justify-content: center;
+
+    padding-top: 35px;
+
+    padding-bottom: 35px;
+
+}
+
+.app-container.is-completed .letter-container {
+
+    flex: 1;
+
+    justify-content: center;
+
+}
+
+.app-container.is-completed .app-footer {
+
+    margin-top: 24px;
+
+}
+
+.app-container.is-completed .app-header,
+
+.app-container.is-completed .progress-track,
+
+.app-container.is-completed .bottom-navigation {
+
+    display: none;
+
+}
+
+
+/* =========================================
+   PREMIUM COMPLETION CARD
+========================================= */
+
+.completion-card {
+
+    position: relative;
+
+    min-height: 560px;
+
+    padding: 52px 40px 45px;
+
+    overflow: hidden;
+
+    background:
+
+        radial-gradient(
+            ellipse at 50% 15%,
+            rgba(255, 255, 255, 0.96),
+            transparent 60%
+        ),
+
+        radial-gradient(
+            ellipse at bottom right,
+            rgba(198, 164, 119, 0.12),
+            transparent 55%
+        ),
+
+        linear-gradient(
+            145deg,
+            #fffaf1,
+            #f4e8db 65%,
+            #efdfd2
+        );
+
+    box-shadow:
+
+        0 35px 85px rgba(
+            0, 0, 0, 0.38
+        ),
+
+        0 8px 25px rgba(
+            0, 0, 0, 0.15
+        ),
+
+        inset 0 1px 0 rgba(
+            255, 255, 255, 0.95
+        );
+
+}
+
+.completion-card::before {
+
+    inset: 11px;
+
+    border-color: rgba(
+        198, 164, 119, 0.4
+    );
+
+}
+
+.completion-card::after {
+
+    width: 70px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold),
+        transparent
+    );
+
+}
+
+
+/* =========================================
+   COMPLETION TOP LABEL
+========================================= */
+
+.completion-eyebrow {
+
+    display: block;
+
+    color: var(--gold-dark);
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    letter-spacing: 3.5px;
+
+    line-height: 1.8;
+
+    margin-bottom: 18px;
+
+    animation:
+
+        completionContentReveal
+        750ms ease 100ms both;
+
+}
+
+
+/* =========================================
+   COMPLETION ORNAMENT
+========================================= */
+
+.completion-ornament {
+
+    color: var(--gold-dark);
+
+    font-family: var(--font-heading);
+
+    font-size: 25px;
+
+    line-height: 1;
+
+    margin-bottom: 22px;
+
+    animation:
+
+        completionContentReveal
+        750ms ease 180ms both;
+
+}
+
+
+/* =========================================
+   GOLDEN CHECKMARK WRAPPER
+========================================= */
+
+.completion-symbol-wrapper {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 100px;
+
+    height: 100px;
+
+    margin: 0 auto 24px;
+
+    animation:
+
+        completionSymbolEntrance
+        1000ms
+        cubic-bezier(.22, 1, .36, 1)
+        200ms both;
+
+}
+
+@keyframes completionSymbolEntrance {
+
+    from {
+
+        opacity: 0;
+
+        transform: scale(0.65);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: scale(1);
+
+    }
+
+}
+
+
+/* =========================================
+   GOLDEN HALO
+========================================= */
+
+.completion-symbol-glow {
+
+    position: absolute;
+
+    inset: -8px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(198, 164, 119, 0.22),
+        transparent 70%
+    );
+
+    pointer-events: none;
+
+    animation:
+
+        completionHalo 3.5s
+        ease-in-out infinite;
+
+}
+
+@keyframes completionHalo {
+
+    0%,
+    100% {
+
+        opacity: 0.55;
+
+        transform: scale(0.95);
+
+    }
+
+    50% {
+
+        opacity: 1;
+
+        transform: scale(1.2);
+
+    }
+
+}
+
+
+/* =========================================
+   COMPLETION SYMBOL
+========================================= */
+
+.completion-symbol {
+
+    position: relative;
+
+    isolation: isolate;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 78px;
+
+    height: 78px;
+
+    border: 1px solid #d5b68c;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        #842c48,
+        #60172e 50%,
+        #400d20
+    );
+
+    color: #fff1d7;
+
+    overflow: hidden;
+
+    animation:
+
+        completionGlow 3.2s
+        ease-in-out infinite;
+
+}
+
+.completion-symbol::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 5px;
+
+    border: 1px solid rgba(
+        228, 201, 166, 0.24
+    );
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+}
+
+@keyframes completionGlow {
+
+    0%,
+    100% {
+
+        box-shadow:
+
+            0 7px 22px rgba(
+                96, 23, 46, 0.22
+            ),
+
+            0 0 12px rgba(
+                198, 164, 119, 0.35
+            );
+
+    }
+
+    50% {
+
+        box-shadow:
+
+            0 10px 26px rgba(
+                96, 23, 46, 0.25
+            ),
+
+            0 0 30px rgba(
+                198, 164, 119, 0.8
+            ),
+
+            0 0 0 7px rgba(
+                198, 164, 119, 0.12
+            );
+
+    }
+
+}
+
+
+/* =========================================
+   COMPLETION GOLDEN SHINE
+========================================= */
+
+.completion-symbol-shine {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 1;
+
+    background: linear-gradient(
+        110deg,
+        transparent 25%,
+        rgba(255, 241, 215, 0.08) 38%,
+        rgba(255, 241, 215, 0.42) 50%,
+        rgba(255, 241, 215, 0.08) 62%,
+        transparent 75%
+    );
+
+    transform: translateX(-140%);
+
+    animation:
+
+        arrowShine 4s
+        ease-in-out infinite;
+
+    pointer-events: none;
+
+}
+
+
+/* =========================================
+   ANIMATED CHECKMARK
+========================================= */
+
+.completion-check-icon {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 40px;
+
+    height: 40px;
+
+    color: #fff1d7;
+
+    filter: drop-shadow(
+        0 0 5px rgba(
+            255, 241, 215, 0.45
+        )
+    );
+
+}
+
+.completion-check-path {
+
+    stroke-dasharray: 45;
+
+    stroke-dashoffset: 45;
+
+    animation:
+
+        drawCompletionCheck
+        950ms ease 650ms forwards;
+
+}
+
+@keyframes drawCompletionCheck {
+
+    to {
+
+        stroke-dashoffset: 0;
+
+    }
+
+}
+
+
+/* =========================================
+   COMPLETION HEADING
+========================================= */
+
+.completion-card .completion-heading {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(
+        62px,
+        12vw,
+        84px
+    );
+
+    font-weight: 400;
+
+    line-height: 1.05;
+
+    letter-spacing: -2.5px;
+
+    color: var(--burgundy);
+
+    margin: 0 0 22px;
+
+    animation:
+
+        completionContentReveal
+        850ms ease 400ms both;
+
+}
+
+.completion-heading em {
+
+    font-style: italic;
+
+    font-weight: 400;
+
+}
+
+.completion-heading:focus {
+
+    outline: none;
+
+}
+
+
+/* =========================================
+   DECORATIVE COMPLETION DIVIDER
+========================================= */
+
+.completion-divider {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    width: 100%;
+
+    margin: 22px auto 28px;
+
+    animation:
+
+        completionContentReveal
+        850ms ease 550ms both;
+
+}
+
+.completion-divider > span:not(
+    .completion-diamond
+) {
+
+    width: 38px;
+
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold)
+    );
+
+}
+
+.completion-divider > span:last-child {
+
+    background: linear-gradient(
+        90deg,
+        var(--gold),
+        transparent
+    );
+
+}
+
+.completion-diamond {
+
+    font-size: 15px;
+
+    color: var(--gold-dark);
+
+}
+
+
+/* =========================================
+   MAIN COMPLETION MESSAGE
+========================================= */
+
+.completion-main-message {
+
+    font-family: var(--font-heading);
+
+    font-size: 30px;
+
+    font-weight: 500;
+
+    font-style: italic;
+
+    line-height: 1.35;
+
+    color: var(--burgundy);
+
+    margin-bottom: 24px;
+
+    animation:
+
+        completionContentReveal
+        850ms ease 650ms both;
+
+}
+
+.completion-main-message span {
+
+    display: block;
+
+}
+
+
+/* =========================================
+   SUPPORTING COMPLETION MESSAGE
+========================================= */
+
+.completion-secondary-message {
+
+    max-width: 340px;
+
+    margin: 0 auto;
+
+    color: var(--text-muted);
+
+    font-size: 14px;
+
+    font-weight: 400;
+
+    line-height: 1.95;
+
+    text-wrap: pretty;
+
+    animation:
+
+        completionContentReveal
+        850ms ease 800ms both;
+
+}
+
+
+/* =========================================
+   OPTIONAL RECEIPT STATUS
+========================================= */
+
+.completion-receipt {
+
+    max-width: 350px;
+
+    margin: 20px auto 0;
+
+    padding: 12px 15px;
+
+    border: 1px solid rgba(
+        152, 112, 78, 0.2
+    );
+
+    border-radius: 8px;
+
+    background: rgba(
+        198, 164, 119, 0.08
+    );
+
+    color: var(--text-muted);
+
+    font-size: 11px;
+
+    font-weight: 500;
+
+    line-height: 1.7;
+
+    text-align: center;
+
+}
+
+.completion-receipt:empty {
+
+    display: none;
+
+}
+
+
+/* =========================================
+   COMPLETION CLOSING MESSAGE
+========================================= */
+
+.completion-closing {
+
+    margin: 34px auto 28px;
+
+    animation:
+
+        completionContentReveal
+        850ms ease 950ms both;
+
+}
+
+.completion-closing-text {
+
+    color: var(--burgundy);
+
+    font-family: var(--font-heading);
+
+    font-size: 28px;
+
+    font-weight: 400;
+
+    font-style: italic;
+
+    line-height: 1.5;
+
+}
+
+
+/* =========================================
+   SUBTLE GLOWING HEART
+========================================= */
+
+.completion-heart {
+
+    display: inline-block;
+
+    margin-top: 12px;
+
+    color: var(--gold-dark);
+
+    font-family: Georgia, serif;
+
+    font-size: 34px;
+
+    line-height: 1.2;
+
+    animation:
+
+        completionHeartPulse
+        3s ease-in-out infinite;
+
+}
+
+@keyframes completionHeartPulse {
+
+    0%,
+    100% {
+
+        transform: scale(1);
+
+        text-shadow: 0 0 4px rgba(
+            198, 164, 119, 0.25
+        );
+
+    }
+
+    50% {
+
+        transform: scale(1.12);
+
+        text-shadow: 0 0 15px rgba(
+            198, 164, 119, 0.65
+        );
+
+    }
+
+}
+
+
+/* =========================================
+   COMPLETION SIGNATURE
+========================================= */
+
+.completion-signature {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    margin: 28px 0 0;
+
+    animation:
+
+        completionContentReveal
+        850ms ease 1100ms both;
+
+}
+
+.completion-signature-line {
+
+    width: 20px;
+
+    height: 1px;
+
+    background: rgba(
+        152, 112, 78, 0.3
+    );
+
+}
+
+.completion-dedication {
+
+    color: var(--gold-dark);
+
+    font-size: 9px;
+
+    font-weight: 600;
+
+    letter-spacing: 2px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =========================================
+   COMPLETION CONTENT FADE-IN
+========================================= */
+
+@keyframes completionContentReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(12px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* =========================================
+   COMPLETION WITHOUT SHARING
+
+   No checkmark is displayed when the
+   recipient chooses not to send responses.
+========================================= */
+
+.completion-screen[data-shared="false"]
+.completion-symbol-wrapper,
+
+.completion-screen.without-sharing
+.completion-symbol-wrapper {
+
+    display: none;
+
+}
+
+.completion-screen[data-shared="false"]
+.completion-ornament,
+
+.completion-screen.without-sharing
+.completion-ornament {
+
+    margin-bottom: 34px;
+
+}
+
+
+/* =========================================
+   BOTTOM NAVIGATION
+========================================= */
+
+.bottom-navigation {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 48px;
+
+    margin-top: 22px;
+
+}
+
+.back-button {
+
+    position: absolute;
+
+    left: 0;
+
+    padding: 12px 0;
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--gold-light);
+
+    font-size: 11px;
+
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: opacity var(--transition);
+
+}
+
+.back-button:disabled {
+
+    opacity: 0;
+
+    pointer-events: none;
+
+}
+
+.back-button:hover:not(:disabled) {
+
+    color: var(--ivory);
+
+}
+
+
+/* =========================================
+   PAGE INDICATORS
+========================================= */
+
+.page-dots {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+}
+
+.dot {
+
+    display: block;
+
+    width: 6px;
+
+    height: 6px;
+
+    border-radius: 20px;
+
+    background: rgba(
+        255, 255, 255, 0.23
+    );
+
+    transition:
+
+        width var(--transition),
+
+        background var(--transition);
+
+}
+
+.dot.active {
+
+    width: 22px;
+
+    background: var(--gold-light);
+
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.app-footer {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 9px;
+
+    color: rgba(
+        228, 201, 166, 0.75
+    );
+
+    font-size: 10px;
+
+    font-weight: 400;
+
+    letter-spacing: 0.4px;
+
+    line-height: 1.8;
+
+    text-align: center;
+
+    margin-top: 15px;
+
+    padding-bottom:
+        env(safe-area-inset-bottom, 0px);
+
+}
+
+.footer-divider {
+
+    color: var(--gold);
+
+    font-size: 13px;
+
+}
+
+
+/* =========================================
+   TABLETS AND SMALLER SCREENS
+========================================= */
+
+@media (max-width: 600px) {
+
+    .app-container {
+
+        width: calc(100% - 32px);
+
+        padding-top: 24px;
+
+        padding-bottom: 20px;
+
+    }
+
+    .app-header {
+
+        margin-bottom: 19px;
+
+    }
+
+    .brand {
+
+        gap: 9px;
+
+    }
+
+    .brand-symbol {
+
+        width: 35px;
+
+        height: 35px;
+
+        font-size: 25px;
+
+    }
+
+    .brand-name {
+
+        font-size: 9px;
+
+        letter-spacing: 1.8px;
+
+    }
+
+    .page-counter {
+
+        font-size: 10px;
+
+        letter-spacing: 1.5px;
+
+    }
+
+    .progress-track {
+
+        margin-bottom: 20px;
+
+    }
+
+    .letter-card {
+
+        padding: 38px 27px 32px;
+
+        border-radius: 13px;
+
+    }
+
+    .letter-card::before {
+
+        inset: 8px;
+
+        border-radius: 8px;
+
+    }
+
+    .chapter-label {
+
+        font-size: 8px;
+
+        letter-spacing: 1.8px;
+
+        margin-bottom: 15px;
+
+    }
+
+    .ornament {
+
+        font-size: 25px;
+
+        margin-bottom: 17px;
+
+    }
+
+    .letter-card h1 {
+
+        font-size: clamp(
+            47px,
+            13vw,
+            65px
+        );
+
+        letter-spacing: -1.5px;
+
+        margin-bottom: 23px;
+
+    }
+
+    .main-message {
+
+        font-size: 15px;
+
+        line-height: 1.85;
+
+    }
+
+    .secondary-message {
+
+        font-size: 13px;
+
+        line-height: 1.85;
+
+    }
+
+    .personal-note {
+
+        font-size: 22px;
+
+    }
+
+    .primary-button {
+
+        min-height: 54px;
+
+        font-size: 12px;
+
+    }
+
+    .option-button {
+
+        min-height: 50px;
+
+        font-size: 12px;
+
+    }
+
+    .response-box {
+
+        font-size: 22px;
+
+    }
+
+    .memory-item {
+
+        font-size: 13px;
+
+        gap: 12px;
+
+        padding: 14px 0;
+
+    }
+
+    .message-card h1 {
+
+        font-size: clamp(
+            43px,
+            11vw,
+            58px
+        );
+
+    }
+
+    .message-card h1 em {
+
+        font-size: 0.82em;
+
+    }
+
+    .message-writing-area {
+
+        margin-top: 23px;
+
+    }
+
+    .personal-message-input {
+
+        min-height: 200px;
+
+        padding: 15px;
+
+        font-size: 16px;
+
+        line-height: 1.8;
+
+    }
+
+    .message-label {
+
+        font-size: 11px;
+
+    }
+
+    .message-meta {
+
+        font-size: 10px;
+
+    }
+
+    .privacy-note {
+
+        font-size: 11px;
+
+    }
+
+    .submission-status {
+
+        font-size: 11px;
+
+    }
+
+    .submission-area {
+
+        margin-top: 20px;
+
+        padding-top: 16px;
+
+    }
+
+    #finalThankYou {
+
+        font-size: 23px;
+
+        padding: 22px 16px;
+
+    }
+
+    .arrow-navigation {
+
+        margin-top: 24px;
+
+        margin-bottom: 6px;
+
+        padding: 10px 0;
+
+    }
+
+    .shine-arrow {
+
+        width: 64px;
+
+        height: 64px;
+
+        min-width: 64px;
+
+        min-height: 64px;
+
+    }
+
+    .arrow-icon {
+
+        width: 28px;
+
+        height: 28px;
+
+    }
+
+    .bottom-navigation {
+
+        margin-top: 16px;
+
+    }
+
+    .back-button {
+
+        font-size: 10px;
+
+    }
+
+    .page-dots {
+
+        gap: 6px;
+
+    }
+
+    .app-footer {
+
+        font-size: 9px;
+
+        gap: 7px;
+
+    }
+
+
+    /* Completion screen mobile styling */
+
+    .app-container.is-completed {
+
+        padding-top: 25px;
+
+        padding-bottom: 25px;
+
+    }
+
+    .completion-card {
+
+        min-height: 0;
+
+        padding: 40px 25px 35px;
+
+    }
+
+    .completion-card::before {
+
+        inset: 8px;
+
+    }
+
+    .completion-eyebrow {
+
+        font-size: 9px;
+
+        letter-spacing: 2.8px;
+
+        margin-bottom: 16px;
+
+    }
+
+    .completion-ornament {
+
+        margin-bottom: 18px;
+
+    }
+
+    .completion-symbol-wrapper {
+
+        width: 88px;
+
+        height: 88px;
+
+        margin-bottom: 22px;
+
+    }
+
+    .completion-symbol {
+
+        width: 72px;
+
+        height: 72px;
+
+    }
+
+    .completion-check-icon {
+
+        width: 36px;
+
+        height: 36px;
+
+    }
+
+    .completion-card .completion-heading {
+
+        font-size: clamp(
+            55px,
+            15vw,
+            74px
+        );
+
+        margin-bottom: 20px;
+
+    }
+
+    .completion-divider {
+
+        margin-top: 18px;
+
+        margin-bottom: 23px;
+
+    }
+
+    .completion-main-message {
+
+        font-size: 27px;
+
+        margin-bottom: 20px;
+
+    }
+
+    .completion-secondary-message {
+
+        font-size: 13px;
+
+        line-height: 1.85;
+
+    }
+
+    .completion-closing {
+
+        margin-top: 28px;
+
+        margin-bottom: 23px;
+
+    }
+
+    .completion-closing-text {
+
+        font-size: 26px;
+
+    }
+
+    .completion-heart {
+
+        font-size: 31px;
+
+    }
+
+    .completion-dedication {
+
+        font-size: 8px;
+
+        letter-spacing: 1.5px;
+
+    }
+
+    .completion-signature {
+
+        gap: 8px;
+
+        margin-top: 24px;
+
+    }
+
+    .completion-signature-line {
+
+        width: 16px;
+
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 375px) {
+
+    .app-container {
+
+        width: calc(100% - 24px);
+
+    }
+
+    .letter-card {
+
+        padding: 32px 22px 28px;
+
+    }
+
+    .letter-card h1 {
+
+        font-size: 45px;
+
+    }
+
+    .message-card h1 {
+
+        font-size: 42px;
+
+    }
+
+    .brand-name {
+
+        font-size: 8px;
+
+        letter-spacing: 1.2px;
+
+    }
+
+    .personal-message-input {
+
+        min-height: 180px;
+
+        padding: 12px;
+
+    }
+
+    .shine-arrow {
+
+        width: 60px;
+
+        height: 60px;
+
+        min-width: 60px;
+
+        min-height: 60px;
+
+    }
+
+    .back-button {
+
+        font-size: 9px;
+
+    }
+
+    .page-dots {
+
+        gap: 5px;
+
+    }
+
+    .dot {
+
+        width: 5px;
+
+        height: 5px;
+
+    }
+
+    .dot.active {
+
+        width: 16px;
+
+    }
+
+    .completion-card {
+
+        padding: 34px 22px 30px;
+
+    }
+
+    .completion-card .completion-heading {
+
+        font-size: 55px;
+
+        letter-spacing: -1.5px;
+
+    }
+
+    .completion-main-message {
+
+        font-size: 25px;
+
+    }
+
+    .completion-secondary-message {
+
+        font-size: 12px;
+
+    }
+
+    .completion-closing-text {
+
+        font-size: 24px;
+
+    }
+
+    .completion-dedication {
+
+        letter-spacing: 1.2px;
+
+    }
+
+}
+
+
+/* =========================================
+   VERY NARROW MOBILE SCREENS
+========================================= */
+
+@media (max-width: 340px) {
+
+    .bottom-navigation {
+
+        justify-content: flex-end;
+
+        padding-right: 5px;
+
+    }
+
+    .letter-card {
+
+        padding-left: 18px;
+
+        padding-right: 18px;
+
+    }
+
+    .brand-name {
+
+        letter-spacing: 1px;
+
+    }
+
+    .page-counter {
+
+        letter-spacing: 1px;
+
+    }
+
+    .completion-card .completion-heading {
+
+        font-size: 49px;
+
+    }
+
+    .completion-main-message {
+
+        font-size: 23px;
+
+    }
+
+    .completion-signature-line {
+
+        display: none;
+
+    }
+
+}
+
+
+/* =========================================
+   SHORT LANDSCAPE SCREENS
+========================================= */
+
+@media (max-height: 550px)
+and (orientation: landscape) {
+
+    .app-container {
+
+        min-height: 100vh;
+
+        padding-top: 20px;
+
+    }
+
+    .letter-container {
+
+        justify-content: flex-start;
+
+    }
+
+    .completion-card {
+
+        min-height: 0;
+
+        padding-top: 32px;
+
+        padding-bottom: 30px;
+
+    }
+
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+   REDUCED MOTION SUPPORT
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+
+    *::before,
+
+    *::after {
+
+        animation: none !important;
+
+        transition-duration: 0.01ms !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+    .completion-check-path {
+
+        stroke-dashoffset: 0 !important;
+
+    }
+
+    .completion-screen,
+
+    .completion-eyebrow,
+
+    .completion-ornament,
+
+    .completion-symbol-wrapper,
+
+    .completion-heading,
+
+    .completion-divider,
+
+    .completion-main-message,
+
+    .completion-secondary-message,
+
+    .completion-closing,
+
+    .completion-signature {
+
+        opacity: 1 !important;
+
+        transform: none !important;
+
+        filter: none !important;
+
+    }
+
+}
+
+
+/* =========================================
+   END OF JUST BETWEEN US
+   VERSION 5.0
+========================================= */
+
