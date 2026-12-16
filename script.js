@@ -3,8 +3,9 @@
 
 // =========================================
 // JUST BETWEEN US
-// VERSION 7.0
-// OPEN ACCESS EDITION
+// FRONTEND VERSION 7.2
+// BACKEND VERSION 7.0
+// MINIMAL SEND ICON EDITION
 // =========================================
 
 
@@ -12,10 +13,12 @@
 // BACKEND CONFIGURATION
 // =========================================
 
-const GOOGLE_SCRIPT_URL =
-    "https://script.google.com/macros/s/AKfycbypZ8cwzHWg9Cci3Qd6qeFehO7kZ8dbD074WekTxDiDYILxq9IMWD3vWdxzsBtpXrL8fg/exec";
+const APP_VERSION = "7.2";
 
 const BACKEND_VERSION = "7.0";
+
+const GOOGLE_SCRIPT_URL =
+    "https://script.google.com/macros/s/AKfycbypZ8cwzHWg9Cci3Qd6qeFehO7kZ8dbD074WekTxDiDYILxq9IMWD3vWdxzsBtpXrL8fg/exec";
 
 const MAX_MESSAGE_LENGTH = 20000;
 
@@ -75,9 +78,7 @@ const submitAllButton =
     document.getElementById("submitAllButton");
 
 const finalSubmissionStatus =
-    document.getElementById(
-        "finalSubmissionStatus"
-    );
+    document.getElementById("finalSubmissionStatus");
 
 const finalThankYou =
     document.getElementById("finalThankYou");
@@ -127,9 +128,7 @@ const reducedMotion = window.matchMedia(
 
 const originalArrowHTML =
     submitAllButton
-
         ? submitAllButton.innerHTML
-
         : "";
 
 
@@ -140,12 +139,9 @@ const originalArrowHTML =
 function generateSessionId() {
 
     if (
-
         window.crypto &&
-
         typeof window.crypto.randomUUID ===
             "function"
-
     ) {
 
         return window.crypto.randomUUID();
@@ -153,12 +149,9 @@ function generateSessionId() {
     }
 
     if (
-
         window.crypto &&
-
         typeof window.crypto.getRandomValues ===
             "function"
-
     ) {
 
         const bytes =
@@ -171,9 +164,7 @@ function generateSessionId() {
             .map(function (byte) {
 
                 return byte
-
                     .toString(16)
-
                     .padStart(2, "0");
 
             })
@@ -183,9 +174,7 @@ function generateSessionId() {
     }
 
     throw new Error(
-
         "This browser cannot generate a secure submission identifier."
-
     );
 
 }
@@ -205,7 +194,6 @@ const questions = {
         page: 3,
 
         text:
-
             "Do you have any idea how often I check my phone hoping it's a message from you?"
 
     },
@@ -215,7 +203,6 @@ const questions = {
         page: 5,
 
         text:
-
             "Somewhere between being annoyed with me and reading all this, did you miss me even a little?"
 
     },
@@ -225,7 +212,6 @@ const questions = {
         page: 8,
 
         text:
-
             "What would you like to do next?"
 
     }
@@ -242,15 +228,12 @@ const responses = {
     phone: {
 
         knew:
-
             "And here I thought I was being subtle.",
 
         really:
-
             "Absolutely. Your name on my screen still makes me smile.",
 
         better:
-
             "Fair enough. Although I would much rather hear your voice than just see a notification."
 
     },
@@ -258,19 +241,15 @@ const responses = {
     miss: {
 
         little:
-
             "I'll take that. For the record, I've missed you more than a little.",
 
         more:
-
             "Now that's something I would have loved to hear in your voice.",
 
         secret:
-
             "Fair enough. Some things are better said in person anyway.",
 
         no:
-
             "That's fair. You're allowed to feel exactly how you feel."
 
     },
@@ -278,19 +257,15 @@ const responses = {
     final: {
 
         talk:
-
             "I'd really like that. This time, I want to listen properly.",
 
         time:
-
             "Of course. Take whatever time you need. There's no deadline and no pressure.",
 
         coffee:
-
             "Coffee is on me. You choose the place and the time.",
 
         upset:
-
             "I understand. An apology doesn't erase what happened. I'll respect how you feel and work on doing better."
 
     }
@@ -307,11 +282,8 @@ function delay(milliseconds) {
     return new Promise(function (resolve) {
 
         window.setTimeout(
-
             resolve,
-
             milliseconds
-
         );
 
     });
@@ -326,7 +298,6 @@ function delay(milliseconds) {
 function formatNumber(number) {
 
     return String(number)
-
         .padStart(2, "0");
 
 }
@@ -339,13 +310,11 @@ function formatNumber(number) {
 function updateProgress() {
 
     const progress =
-
         (currentPage / TOTAL_PAGES) * 100;
 
     if (progressFill) {
 
         progressFill.style.width =
-
             `${progress}%`;
 
     }
@@ -353,7 +322,6 @@ function updateProgress() {
     if (pageCounter) {
 
         pageCounter.textContent =
-
             `${formatNumber(currentPage)} / ${formatNumber(TOTAL_PAGES)}`;
 
     }
@@ -361,19 +329,13 @@ function updateProgress() {
     if (progressTrack) {
 
         progressTrack.setAttribute(
-
             "aria-valuenow",
-
             String(currentPage)
-
         );
 
         progressTrack.setAttribute(
-
             "aria-valuemax",
-
             String(TOTAL_PAGES)
-
         );
 
     }
@@ -381,11 +343,8 @@ function updateProgress() {
     dots.forEach(function (dot, index) {
 
         dot.classList.toggle(
-
             "active",
-
             index === currentPage - 1
-
         );
 
     });
@@ -393,13 +352,9 @@ function updateProgress() {
     if (backButton) {
 
         backButton.disabled =
-
             currentPage === 1 ||
-
             isSubmitting ||
-
             isCompleted ||
-
             submissionAttempted;
 
     }
@@ -418,11 +373,8 @@ function scrollToTop(instant = false) {
         top: 0,
 
         behavior:
-
             instant || reducedMotion.matches
-
                 ? "auto"
-
                 : "smooth"
 
     });
@@ -437,17 +389,11 @@ function scrollToTop(instant = false) {
 function showPage(pageNumber, instant = false) {
 
     if (
-
         pageNumber < 1 ||
-
         pageNumber > TOTAL_PAGES ||
-
         isSubmitting ||
-
         isCompleted ||
-
         submissionAttempted
-
     ) {
 
         return;
@@ -462,9 +408,7 @@ function showPage(pageNumber, instant = false) {
 
     const targetPage =
         document.querySelector(
-
             `.page[data-page="${pageNumber}"]`
-
         );
 
     if (!targetPage) {
@@ -484,11 +428,8 @@ function showPage(pageNumber, instant = false) {
         page.hidden = true;
 
         page.setAttribute(
-
             "aria-hidden",
-
             "true"
-
         );
 
     });
@@ -498,16 +439,15 @@ function showPage(pageNumber, instant = false) {
     targetPage.hidden = false;
 
     targetPage.setAttribute(
-
         "aria-hidden",
-
         "false"
-
     );
 
     targetPage.classList.add("active");
 
     updateProgress();
+
+    updateSendButtonAccessibility();
 
     scrollToTop(instant);
 
@@ -517,17 +457,12 @@ function showPage(pageNumber, instant = false) {
     if (heading) {
 
         heading.setAttribute(
-
             "tabindex",
-
             "-1"
-
         );
 
         heading.focus({
-
             preventScroll: true
-
         });
 
     }
@@ -541,9 +476,7 @@ function showPage(pageNumber, instant = false) {
         },
 
         instant || reducedMotion.matches
-
             ? 0
-
             : 400
 
     );
@@ -558,15 +491,10 @@ function showPage(pageNumber, instant = false) {
 function goToNextPage() {
 
     if (
-
         isNavigating ||
-
         isSubmitting ||
-
         isCompleted ||
-
         submissionAttempted
-
     ) {
 
         return;
@@ -589,15 +517,10 @@ function goToNextPage() {
 function goToPreviousPage() {
 
     if (
-
         isNavigating ||
-
         isSubmitting ||
-
         isCompleted ||
-
         submissionAttempted
-
     ) {
 
         return;
@@ -620,11 +543,8 @@ function goToPreviousPage() {
 function showResponse(question, answer) {
 
     if (
-
         !responses[question] ||
-
         !responses[question][answer]
-
     ) {
 
         return;
@@ -633,9 +553,7 @@ function showResponse(question, answer) {
 
     const responseBox =
         document.getElementById(
-
             `${question}Response`
-
         );
 
     if (!responseBox) {
@@ -647,7 +565,6 @@ function showResponse(question, answer) {
     responseBox.hidden = false;
 
     responseBox.textContent =
-
         responses[question][answer];
 
     responseBox.style.animation = "none";
@@ -666,15 +583,10 @@ function showResponse(question, answer) {
 function handleAnswer(button) {
 
     if (
-
         isSubmitting ||
-
         isSubmitted ||
-
         isCompleted ||
-
         pendingPayload
-
     ) {
 
         return;
@@ -688,15 +600,10 @@ function handleAnswer(button) {
         button.dataset.answer;
 
     if (
-
         !question ||
-
         !answer ||
-
         !responses[question] ||
-
         !responses[question][answer]
-
     ) {
 
         return;
@@ -705,15 +612,11 @@ function handleAnswer(button) {
 
     const questionButtons =
         document.querySelectorAll(
-
             `.option-button[data-question="${question}"]`
-
         );
 
     const alreadySelected =
-
         selectedAnswers[question]?.value ===
-
         answer;
 
     questionButtons.forEach(function (option) {
@@ -721,11 +624,8 @@ function handleAnswer(button) {
         option.classList.remove("selected");
 
         option.setAttribute(
-
             "aria-pressed",
-
             "false"
-
         );
 
     });
@@ -739,9 +639,7 @@ function handleAnswer(button) {
 
         const responseBox =
             document.getElementById(
-
                 `${question}Response`
-
             );
 
         if (responseBox) {
@@ -754,19 +652,20 @@ function handleAnswer(button) {
 
         setStatus("", "");
 
+        updateSendButtonAccessibility();
+
         return;
 
     }
 
 
-    // Keep answers in temporary browser memory.
+    // Store selected answers in browser memory.
 
     selectedAnswers[question] = {
 
         value: answer,
 
         label:
-
             button.textContent.trim()
 
     };
@@ -774,16 +673,15 @@ function handleAnswer(button) {
     button.classList.add("selected");
 
     button.setAttribute(
-
         "aria-pressed",
-
         "true"
-
     );
 
     showResponse(question, answer);
 
     setStatus("", "");
+
+    updateSendButtonAccessibility();
 
 }
 
@@ -806,15 +704,11 @@ function updateCharacterCount() {
     if (characterCount) {
 
         characterCount.textContent =
-
             `${length.toLocaleString()} / ${MAX_MESSAGE_LENGTH.toLocaleString()}`;
 
         characterCount.classList.toggle(
-
             "limit-warning",
-
             length >= MAX_MESSAGE_LENGTH * 0.95
-
         );
 
     }
@@ -823,7 +717,150 @@ function updateCharacterCount() {
 
 
 // =========================================
-// SUBMISSION STATUS MESSAGE
+// RESPONSE SHARING DISCLOSURE
+//
+// Keep the final arrow completely text-free.
+// Explain sharing on the personal message
+// page instead of adding a pop-up or label
+// to the final button.
+// =========================================
+
+function initializeSharingDisclosure() {
+
+    const messagePage =
+        document.querySelector(
+            '.page[data-page="7"]'
+        );
+
+    if (!messagePage) {
+
+        return;
+
+    }
+
+    const existingDisclosure =
+        document.getElementById(
+            "responseSharingDisclosure"
+        );
+
+    if (existingDisclosure) {
+
+        return;
+
+    }
+
+    const messageArea =
+        messagePage.querySelector(
+            ".message-writing-area"
+        );
+
+    if (!messageArea) {
+
+        return;
+
+    }
+
+    const disclosure =
+        document.createElement("p");
+
+    disclosure.id =
+        "responseSharingDisclosure";
+
+    disclosure.className =
+        "personal-note";
+
+    disclosure.textContent =
+        "Your answers and message are optional. Tapping the final paper-plane icon shares them with me.";
+
+    disclosure.style.fontSize =
+        "12px";
+
+    disclosure.style.lineHeight =
+        "1.6";
+
+    disclosure.style.marginTop =
+        "14px";
+
+    messageArea.insertAdjacentElement(
+        "afterend",
+        disclosure
+    );
+
+}
+
+
+// =========================================
+// REMOVE OLD VISIBLE SEND LABELS
+// =========================================
+
+function removeOldSendLabels() {
+
+    const oldLabels =
+        document.querySelectorAll(
+            "#sendButtonLabel, .send-button-label"
+        );
+
+    oldLabels.forEach(function (label) {
+
+        label.remove();
+
+    });
+
+}
+
+
+// =========================================
+// FINAL SEND ICON ACCESSIBILITY
+//
+// No visible text.
+// No hover tooltip.
+// Only an accessible description.
+// =========================================
+
+function updateSendButtonAccessibility() {
+
+    if (!submitAllButton) {
+
+        return;
+
+    }
+
+    removeOldSendLabels();
+
+    const hasAnswers =
+        Object.keys(selectedAnswers).length > 0;
+
+    const hasMessage =
+        Boolean(
+            personalMessage &&
+            personalMessage.value.trim()
+        );
+
+    const hasResponses =
+        hasAnswers || hasMessage;
+
+    submitAllButton.setAttribute(
+
+        "aria-label",
+
+        hasResponses
+
+            ? "Send my selected answers and personal message to the letter's sender"
+
+            : "Finish without sending responses"
+
+    );
+
+    submitAllButton.removeAttribute("title");
+
+}
+
+
+// =========================================
+// SUBMISSION STATUS
+//
+// No routine messages.
+// Errors are displayed only when necessary.
 // =========================================
 
 function setStatus(message, type = "") {
@@ -835,13 +872,9 @@ function setStatus(message, type = "") {
     }
 
     finalSubmissionStatus.classList.remove(
-
         "loading",
-
         "success",
-
         "error"
-
     );
 
     if (type) {
@@ -852,6 +885,9 @@ function setStatus(message, type = "") {
 
     finalSubmissionStatus.textContent =
         message;
+
+    finalSubmissionStatus.hidden =
+        !message;
 
 }
 
@@ -879,7 +915,12 @@ function setResponseControlsDisabled(disabled) {
 
 
 // =========================================
-// FINAL SEND ICON LOADING ANIMATION
+// FINAL ARROW LOADING STATE
+//
+// Preserve the original shining arrow.
+// No loading text.
+// No replacement spinner.
+// Prevent repeated clicks during submission.
 // =========================================
 
 function setArrowLoading(loading) {
@@ -895,75 +936,29 @@ function setArrowLoading(loading) {
         submitAllButton.disabled = true;
 
         submitAllButton.setAttribute(
-
             "aria-busy",
-
             "true"
-
         );
 
-        submitAllButton.innerHTML = `
-
-            <svg
-                width="32"
-                height="32"
-                viewBox="0 0 32 32"
-                fill="none"
-                aria-hidden="true">
-
-                <circle
-                    cx="16"
-                    cy="16"
-                    r="11"
-                    stroke="rgba(255,255,255,0.25)"
-                    stroke-width="2"/>
-
-                <path
-                    d="M16 5 A11 11 0 0 1 27 16"
-                    stroke="#fff1d7"
-                    stroke-width="2"
-                    stroke-linecap="round">
-
-                    <animateTransform
-                        attributeName="transform"
-                        type="rotate"
-                        from="0 16 16"
-                        to="360 16 16"
-                        dur="0.8s"
-                        repeatCount="indefinite"/>
-
-                </path>
-
-            </svg>
-
-        `;
-
-        if (reducedMotion.matches) {
-
-            submitAllButton
-
-                .querySelector("animateTransform")
-
-                ?.remove();
-
-        }
+        submitAllButton.style.cursor =
+            "wait";
 
     } else {
 
         submitAllButton.removeAttribute(
-
             "aria-busy"
-
         );
+
+        submitAllButton.style.cursor = "";
 
         submitAllButton.innerHTML =
             originalArrowHTML;
 
         submitAllButton.disabled =
-
             isSubmitted ||
-
             isCompleted;
+
+        updateSendButtonAccessibility();
 
     }
 
@@ -980,11 +975,8 @@ function createBackendURL(action, parameters = {}) {
         new URL(GOOGLE_SCRIPT_URL);
 
     url.searchParams.set(
-
         "action",
-
         action
-
     );
 
     Object.entries(parameters).forEach(
@@ -992,11 +984,8 @@ function createBackendURL(action, parameters = {}) {
         function ([key, value]) {
 
             url.searchParams.set(
-
                 key,
-
                 String(value)
-
             );
 
         }
@@ -1004,11 +993,8 @@ function createBackendURL(action, parameters = {}) {
     );
 
     url.searchParams.set(
-
         "_",
-
         String(Date.now())
-
     );
 
     return url.toString();
@@ -1071,9 +1057,7 @@ async function requestBackendJSON(
         if (!response.ok) {
 
             throw new Error(
-
                 "Unable to connect."
-
             );
 
         }
@@ -1133,19 +1117,14 @@ function collectResponses() {
     // Include personal message only if entered.
 
     const message =
-
         personalMessage
-
             ? personalMessage.value.trim()
-
             : "";
 
     if (message.length > MAX_MESSAGE_LENGTH) {
 
         throw new Error(
-
             "Your message exceeds the character limit."
-
         );
 
     }
@@ -1157,7 +1136,6 @@ function collectResponses() {
             page: "7",
 
             question:
-
                 "Your turn. I'm listening.",
 
             answer: "",
@@ -1174,7 +1152,6 @@ function collectResponses() {
     entries.sort(function (first, second) {
 
         return Number(first.page) -
-
             Number(second.page);
 
     });
@@ -1187,7 +1164,7 @@ function collectResponses() {
 // =========================================
 // CREATE FINAL SUBMISSION PAYLOAD
 //
-// Open access:
+// Backend remains Version 7.0.
 // No invitation token.
 // No password.
 // No sign-in.
@@ -1235,9 +1212,7 @@ async function sendToGoogleSheets(payload) {
     if (!navigator.onLine) {
 
         throw new Error(
-
             "No internet connection."
-
         );
 
     }
@@ -1281,13 +1256,11 @@ async function sendToGoogleSheets(payload) {
                 headers: {
 
                     "Content-Type":
-
                         "text/plain;charset=UTF-8"
 
                 },
 
                 body:
-
                     JSON.stringify(payload),
 
                 signal:
@@ -1298,8 +1271,7 @@ async function sendToGoogleSheets(payload) {
         );
 
 
-        // An opaque response does not prove
-        // that Google Sheets received the data.
+        // Verify opaque requests separately.
 
         if (response.type === "opaque") {
 
@@ -1314,9 +1286,7 @@ async function sendToGoogleSheets(payload) {
         if (!response.ok) {
 
             throw new Error(
-
                 "Submission request failed."
-
             );
 
         }
@@ -1327,17 +1297,11 @@ async function sendToGoogleSheets(payload) {
         return {
 
             confirmed:
-
                 result.success === true &&
-
                 result.version === BACKEND_VERSION &&
-
                 result.savedResponses ===
-
                     payload.responses.length &&
-
                 result.submissionId ===
-
                     payload.submissionId
 
         };
@@ -1384,23 +1348,16 @@ async function checkReceipt(payload) {
 
     const result =
         await requestBackendJSON(
-
             createReceiptURL(payload)
-
         );
 
     if (
-
         result.success !== true ||
-
         result.version !== BACKEND_VERSION
-
     ) {
 
         throw new Error(
-
             "Receipt verification unavailable."
-
         );
 
     }
@@ -1408,15 +1365,11 @@ async function checkReceipt(payload) {
     return {
 
         confirmed:
-
             result.received === true &&
-
             result.savedResponses ===
-
                 payload.responses.length,
 
         savedResponses:
-
             Number(result.savedResponses || 0)
 
     };
@@ -1431,13 +1384,9 @@ async function checkReceipt(payload) {
 async function verifySubmission(payload) {
 
     for (
-
         let attempt = 0;
-
         attempt < MAX_RECEIPT_ATTEMPTS;
-
         attempt++
-
     ) {
 
         try {
@@ -1453,22 +1402,17 @@ async function verifySubmission(payload) {
 
         } catch (error) {
 
-            // Retry temporary network failures.
+            // Retry temporary connection failures.
 
         }
 
         if (
-
             attempt <
-
             MAX_RECEIPT_ATTEMPTS - 1
-
         ) {
 
             await delay(
-
                 RECEIPT_RETRY_DELAY
-
             );
 
         }
@@ -1507,19 +1451,14 @@ function clearResponseMemory() {
         button.classList.remove("selected");
 
         button.setAttribute(
-
             "aria-pressed",
-
             "false"
-
         );
 
     });
 
     document.querySelectorAll(
-
         ".response-box"
-
     ).forEach(function (box) {
 
         box.hidden = true;
@@ -1568,11 +1507,8 @@ function showCompletionScreen(shared) {
         page.hidden = true;
 
         page.setAttribute(
-
             "aria-hidden",
-
             "true"
-
         );
 
     });
@@ -1583,9 +1519,7 @@ function showCompletionScreen(shared) {
     if (appContainer) {
 
         appContainer.classList.add(
-
             "is-completed"
-
         );
 
     }
@@ -1618,63 +1552,45 @@ function showCompletionScreen(shared) {
     }
 
 
-    // Display premium thank-you screen.
+    // Display existing premium thank-you screen.
 
     if (completionScreen) {
 
         completionScreen.dataset.shared =
-
             shared
-
                 ? "true"
-
                 : "false";
 
         completionScreen.classList.toggle(
-
             "without-sharing",
-
             !shared
-
         );
+
+
+        // No additional delivery paragraphs.
 
         if (completionReceipt) {
 
-            completionReceipt.textContent =
+            completionReceipt.textContent = "";
 
-                shared
-
-                    ? ""
-
-                    : "No answers or messages were shared.";
-
-            completionReceipt.hidden =
-                shared;
+            completionReceipt.hidden = true;
 
         }
 
         completionScreen.hidden = false;
 
         completionScreen.setAttribute(
-
             "aria-hidden",
-
             "false"
-
         );
 
         clearResponseMemory();
 
     } else {
 
-
-        // Fallback for incomplete HTML.
-
         const lastPage =
             document.querySelector(
-
                 `.page[data-page="${TOTAL_PAGES}"]`
-
             );
 
         if (lastPage) {
@@ -1684,11 +1600,8 @@ function showCompletionScreen(shared) {
             lastPage.classList.add("active");
 
             lastPage.setAttribute(
-
                 "aria-hidden",
-
                 "false"
-
             );
 
         }
@@ -1700,7 +1613,6 @@ function showCompletionScreen(shared) {
             finalThankYou.hidden = false;
 
             finalThankYou.textContent =
-
                 "Thank you for taking the time to hear me out.";
 
         }
@@ -1712,9 +1624,7 @@ function showCompletionScreen(shared) {
     if (completionHeading) {
 
         completionHeading.focus({
-
             preventScroll: true
-
         });
 
     }
@@ -1723,63 +1633,44 @@ function showCompletionScreen(shared) {
 
 
 // =========================================
-// CONFIRM SHARING
+// DIRECT FINAL SUBMISSION
 //
-// No information is transmitted before
-// the recipient confirms submission.
-// =========================================
-
-function confirmSharing() {
-
-    return window.confirm(
-
-        "Send your selected answers and personal message to me? They will be saved in my private Google Sheet."
-
-    );
-
-}
-
-
-// =========================================
-// FINAL SUBMISSION FUNCTION
+// Only the shining paper-plane icon.
+//
+// No confirmation pop-up.
+// No visible send label.
+// No routine loading messages.
+// No additional buttons.
 // =========================================
 
 async function submitAllResponses() {
 
     if (
-
         isSubmitting ||
-
         isSubmitted ||
-
         isCompleted ||
-
         currentPage !== TOTAL_PAGES
-
     ) {
 
         return;
 
     }
 
+    setStatus("", "");
+
     let payload;
 
     try {
 
         payload =
-
             pendingPayload ||
-
             createSubmissionPayload();
 
     } catch (error) {
 
         setStatus(
-
             error.message,
-
             "error"
-
         );
 
         return;
@@ -1787,7 +1678,7 @@ async function submitAllResponses() {
     }
 
 
-    // Finish without sending empty data.
+    // Complete without transmitting empty data.
 
     if (!payload) {
 
@@ -1803,11 +1694,8 @@ async function submitAllResponses() {
     if (!navigator.onLine) {
 
         setStatus(
-
-            "You're currently offline. Please try again when you're connected.",
-
+            "You're currently offline. Please try again.",
             "error"
-
         );
 
         return;
@@ -1815,20 +1703,8 @@ async function submitAllResponses() {
     }
 
 
-    // Request confirmation before first send.
-
-    if (!submissionAttempted) {
-
-        if (!confirmSharing()) {
-
-            return;
-
-        }
-
-    }
-
-
-    // Lock controls during submission.
+    // Begin submission after the final icon
+    // is intentionally tapped.
 
     isSubmitting = true;
 
@@ -1852,17 +1728,9 @@ async function submitAllResponses() {
             payload;
 
 
-        // Check existing receipt before retrying.
+        // Check receipt before retrying.
 
         if (isRetry) {
-
-            setStatus(
-
-                "Checking your response...",
-
-                "loading"
-
-            );
 
             try {
 
@@ -1885,14 +1753,6 @@ async function submitAllResponses() {
 
         if (!confirmed) {
 
-            setStatus(
-
-                "Sending...",
-
-                "loading"
-
-            );
-
             submissionAttempted = true;
 
             try {
@@ -1905,13 +1765,8 @@ async function submitAllResponses() {
 
             } catch (sendError) {
 
-                // A network interruption does not
-                // necessarily mean delivery failed.
-
                 console.warn(
-
                     "Submission request interrupted."
-
                 );
 
             }
@@ -1919,17 +1774,9 @@ async function submitAllResponses() {
         }
 
 
-        // Verify that all rows were saved.
+        // Verify actual spreadsheet storage.
 
         if (!confirmed) {
-
-            setStatus(
-
-                "Just a moment...",
-
-                "loading"
-
-            );
 
             confirmed =
                 await verifySubmission(payload);
@@ -1937,7 +1784,8 @@ async function submitAllResponses() {
         }
 
 
-        // Display verified completion screen.
+        // Display thank-you screen only after
+        // successful verified delivery.
 
         if (confirmed) {
 
@@ -1950,38 +1798,18 @@ async function submitAllResponses() {
         } else {
 
             setStatus(
-
-                "I couldn't confirm that your response was received. Tap the send icon to try again. If the submission limit has been reached, please try again later.",
-
+                "Delivery couldn't be confirmed. Please tap the arrow to retry.",
                 "error"
-
             );
 
         }
 
     } catch (error) {
 
-        if (!submissionAttempted) {
-
-            setStatus(
-
-                "I couldn't connect right now. Your responses are still here. Please try again.",
-
-                "error"
-
-            );
-
-        } else {
-
-            setStatus(
-
-                "Delivery couldn't be confirmed. Your responses are still here. Tap the send icon to try again.",
-
-                "error"
-
-            );
-
-        }
+        setStatus(
+            "Unable to confirm delivery. Please try again.",
+            "error"
+        );
 
     } finally {
 
@@ -2002,34 +1830,35 @@ async function submitAllResponses() {
             }
 
 
-            // Preserve the original submission
-            // after a transmission attempt.
+            // Preserve original payload after
+            // a transmission attempt.
 
             setResponseControlsDisabled(
-
                 submissionAttempted
-
             );
 
             if (submitAllButton) {
 
                 submitAllButton.disabled = false;
 
-                submitAllButton.setAttribute(
+                if (submissionAttempted) {
 
-                    "aria-label",
+                    submitAllButton.setAttribute(
+                        "aria-label",
+                        "Retry sending my responses"
+                    );
 
-                    submissionAttempted
+                } else {
 
-                        ? "Retry sending answers and message"
+                    updateSendButtonAccessibility();
 
-                        : "Send my answers and message"
-
-                );
+                }
 
             }
 
         }
+
+        removeOldSendLabels();
 
         updateProgress();
 
@@ -2045,11 +1874,8 @@ async function submitAllResponses() {
 nextButtons.forEach(function (button) {
 
     button.addEventListener(
-
         "click",
-
         goToNextPage
-
     );
 
 });
@@ -2062,11 +1888,8 @@ nextButtons.forEach(function (button) {
 if (backButton) {
 
     backButton.addEventListener(
-
         "click",
-
         goToPreviousPage
-
     );
 
 }
@@ -2079,11 +1902,8 @@ if (backButton) {
 optionButtons.forEach(function (button) {
 
     button.setAttribute(
-
         "aria-pressed",
-
         "false"
-
     );
 
     button.addEventListener(
@@ -2111,7 +1931,13 @@ if (personalMessage) {
 
         "input",
 
-        updateCharacterCount
+        function () {
+
+            updateCharacterCount();
+
+            updateSendButtonAccessibility();
+
+        }
 
     );
 
@@ -2119,17 +1945,14 @@ if (personalMessage) {
 
 
 // =========================================
-// FINAL SHINING SEND ICON
+// FINAL SHINING PAPER-PLANE ICON
 // =========================================
 
 if (submitAllButton) {
 
     submitAllButton.addEventListener(
-
         "click",
-
         submitAllResponses
-
     );
 
 }
@@ -2152,17 +1975,11 @@ document.addEventListener(
             activeElement?.tagName;
 
         if (
-
             tagName === "INPUT" ||
-
             tagName === "TEXTAREA" ||
-
             tagName === "SELECT" ||
-
             tagName === "BUTTON" ||
-
             activeElement?.isContentEditable
-
         ) {
 
             return;
@@ -2170,23 +1987,14 @@ document.addEventListener(
         }
 
         if (
-
             event.altKey ||
-
             event.ctrlKey ||
-
             event.metaKey ||
-
             event.shiftKey ||
-
             event.repeat ||
-
             isSubmitting ||
-
             isCompleted ||
-
             submissionAttempted
-
         ) {
 
             return;
@@ -2227,11 +2035,8 @@ function initializeWebsite() {
         button.classList.remove("selected");
 
         button.setAttribute(
-
             "aria-pressed",
-
             "false"
-
         );
 
     });
@@ -2240,9 +2045,7 @@ function initializeWebsite() {
     // Hide personalized response containers.
 
     document.querySelectorAll(
-
         ".response-box"
-
     ).forEach(function (box) {
 
         box.hidden = true;
@@ -2252,7 +2055,7 @@ function initializeWebsite() {
     });
 
 
-    // Enable personal message writing area.
+    // Enable personal message area.
 
     if (personalMessage) {
 
@@ -2261,29 +2064,37 @@ function initializeWebsite() {
     }
 
 
-    // Enable final send icon.
+    // Restore the original shining arrow.
 
     if (submitAllButton) {
 
         submitAllButton.disabled = false;
 
+        submitAllButton.innerHTML =
+            originalArrowHTML;
+
         submitAllButton.removeAttribute(
-
             "aria-busy"
+        );
 
+        submitAllButton.removeAttribute(
+            "title"
         );
 
     }
 
 
-    // Restore default reading layout.
+    // Remove previous Version 7.1 labels.
+
+    removeOldSendLabels();
+
+
+    // Restore reading layout.
 
     if (appContainer) {
 
         appContainer.classList.remove(
-
             "is-completed"
-
         );
 
     }
@@ -2307,18 +2118,15 @@ function initializeWebsite() {
     }
 
 
-    // Hide final completion screen.
+    // Hide completion screen.
 
     if (completionScreen) {
 
         completionScreen.hidden = true;
 
         completionScreen.setAttribute(
-
             "aria-hidden",
-
             "true"
-
         );
 
     }
@@ -2332,11 +2140,19 @@ function initializeWebsite() {
     }
 
 
-    // Clear submission status.
+    // Explain optional sharing on Page 7,
+    // keeping the final arrow visually clean.
+
+    initializeSharingDisclosure();
+
+
+    // Clear routine status messages.
 
     setStatus("", "");
 
     updateCharacterCount();
+
+    updateSendButtonAccessibility();
 
 
     // Open first page.
@@ -2345,36 +2161,33 @@ function initializeWebsite() {
 
 
     // Initialization logs.
-    // No personal responses are logged.
 
     console.log(
-
-        "Just Between Us - Version 7.0 initialized."
-
+        `Just Between Us - Version ${APP_VERSION} initialized.`
     );
 
     console.log(
-
         `Total reading pages: ${TOTAL_PAGES}`
-
     );
 
     console.log(
-
         "Access mode: Open"
-
     );
 
     console.log(
-
-        "Invitation required: false"
-
+        "Confirmation pop-up: Disabled"
     );
 
     console.log(
+        "Visible send label: Removed"
+    );
 
-        "Sign-in required: false"
+    console.log(
+        "Final button: Shining icon only"
+    );
 
+    console.log(
+        `Backend version: ${BACKEND_VERSION}`
     );
 
 }
@@ -2389,9 +2202,7 @@ initializeWebsite();
 
 // =========================================
 // END OF JUST BETWEEN US
-// VERSION 7.0
-// OPEN ACCESS EDITION
-// NO INVITATION TOKENS
-// NO PASSWORDS
-// NO SIGN-IN
+// FRONTEND VERSION 7.2
+// BACKEND VERSION 7.0
+// MINIMAL SEND ICON EDITION
 // =========================================
